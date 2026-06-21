@@ -1,0 +1,874 @@
+#pragma once
+#include <math.h>
+
+// RF 10 trees, 21 features (norm+log+logsum)
+// 1309 samples, Random=98.5%, CV=92.8%
+// Classes: air, coffee, sakura, vinegar
+
+#define MODEL_N_CLASSES 4
+#define MODEL_N_FEATURES 21
+#define MODEL_N_GAS 10
+#define MODEL_N_TREES 10
+
+static const char* MODEL_LABELS[MODEL_N_CLASSES] = {
+    "air",
+    "coffee",
+    "sakura",
+    "vinegar"
+};
+
+static int tree_0(const float *f) {
+    if (f[5] <= 0.03028788f) {
+        if (f[16] <= 11.16761494f) {
+            return 2;
+        } else {
+            if (f[19] <= 11.76810455f) {
+                if (f[3] <= 0.05604781f) {
+                    if (f[1] <= 0.18117466f) {
+                        return 2;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 3;
+                }
+            } else {
+                if (f[16] <= 11.48539066f) {
+                    if (f[0] <= 0.47282730f) {
+                        return 0;
+                    } else {
+                        return 2;
+                    }
+                } else {
+                    if (f[1] <= 0.18755591f) {
+                        if (f[5] <= 0.02970413f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        if (f[3] <= 0.05558855f) {
+                            return 0;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (f[2] <= 0.09942282f) {
+            if (f[19] <= 11.35649824f) {
+                if (f[7] <= 0.08178990f) {
+                    if (f[6] <= 0.05688103f) {
+                        if (f[5] <= 0.04808660f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[16] <= 9.97833443f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                if (f[6] <= 0.02929858f) {
+                    if (f[2] <= 0.09671910f) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    if (f[15] <= 11.04697704f) {
+                        if (f[5] <= 0.03680372f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                }
+            }
+        } else {
+            return 3;
+        }
+    }
+}
+
+static int tree_1(const float *f) {
+    if (f[1] <= 0.18696464f) {
+        if (f[5] <= 0.04795117f) {
+            if (f[2] <= 0.09975348f) {
+                if (f[12] <= 11.05769539f) {
+                    if (f[17] <= 10.77188063f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[17] <= 11.31047869f) {
+                        if (f[1] <= 0.15310442f) {
+                            return 1;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        if (f[5] <= 0.02996645f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            } else {
+                if (f[10] <= 14.41272068f) {
+                    return 3;
+                } else {
+                    if (f[6] <= 0.02635420f) {
+                        return 0;
+                    } else {
+                        if (f[7] <= 0.03028387f) {
+                            return 1;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            return 1;
+        }
+    } else {
+        if (f[2] <= 0.10338103f) {
+            if (f[13] <= 12.06174278f) {
+                return 3;
+            } else {
+                if (f[4] <= 0.03836598f) {
+                    if (f[0] <= 0.47180928f) {
+                        return 0;
+                    } else {
+                        if (f[5] <= 0.02768514f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    return 3;
+                }
+            }
+        } else {
+            return 3;
+        }
+    }
+}
+
+static int tree_2(const float *f) {
+    if (f[15] <= 11.53925562f) {
+        if (f[9] <= 0.05231912f) {
+            if (f[10] <= 13.77080345f) {
+                if (f[0] <= 0.44175769f) {
+                    return 3;
+                } else {
+                    return 2;
+                }
+            } else {
+                if (f[15] <= 11.16759920f) {
+                    return 2;
+                } else {
+                    if (f[8] <= 0.03846118f) {
+                        if (f[3] <= 0.05725667f) {
+                            return 0;
+                        } else {
+                            return 3;
+                        }
+                    } else {
+                        if (f[7] <= 0.03478917f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (f[3] <= 0.05846795f) {
+                if (f[19] <= 11.48226690f) {
+                    if (f[6] <= 0.05827616f) {
+                        if (f[19] <= 11.14138269f) {
+                            return 2;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[8] <= 0.04559061f) {
+                        return 2;
+                    } else {
+                        if (f[4] <= 0.03803482f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            } else {
+                return 1;
+            }
+        }
+    } else {
+        if (f[4] <= 0.03827428f) {
+            if (f[3] <= 0.05343276f) {
+                return 2;
+            } else {
+                if (f[1] <= 0.18622127f) {
+                    if (f[1] <= 0.18391808f) {
+                        return 1;
+                    } else {
+                        return 2;
+                    }
+                } else {
+                    if (f[19] <= 11.72516537f) {
+                        return 3;
+                    } else {
+                        if (f[6] <= 0.02488499f) {
+                            return 0;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (f[9] <= 0.03707548f) {
+                if (f[20] <= 15.33045387f) {
+                    return 3;
+                } else {
+                    return 1;
+                }
+            } else {
+                if (f[15] <= 11.55532837f) {
+                    if (f[1] <= 0.17850947f) {
+                        return 1;
+                    } else {
+                        if (f[9] <= 0.03895885f) {
+                            return 0;
+                        } else {
+                            return 3;
+                        }
+                    }
+                } else {
+                    return 1;
+                }
+            }
+        }
+    }
+}
+
+static int tree_3(const float *f) {
+    if (f[1] <= 0.18787716f) {
+        if (f[3] <= 0.05827953f) {
+            if (f[18] <= 11.53449488f) {
+                if (f[4] <= 0.05063856f) {
+                    if (f[9] <= 0.04515896f) {
+                        return 0;
+                    } else {
+                        if (f[15] <= 10.39473486f) {
+                            return 2;
+                        } else {
+                            return 2;
+                        }
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                if (f[2] <= 0.09746957f) {
+                    if (f[7] <= 0.03258423f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[3] <= 0.05605436f) {
+                        if (f[1] <= 0.18622127f) {
+                            return 2;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 3;
+                    }
+                }
+            }
+        } else {
+            if (f[6] <= 0.04174459f) {
+                return 3;
+            } else {
+                return 1;
+            }
+        }
+    } else {
+        if (f[19] <= 11.70777082f) {
+            return 3;
+        } else {
+            if (f[4] <= 0.03802008f) {
+                if (f[4] <= 0.03473754f) {
+                    if (f[6] <= 0.02376537f) {
+                        return 0;
+                    } else {
+                        return 2;
+                    }
+                } else {
+                    if (f[4] <= 0.03719287f) {
+                        return 0;
+                    } else {
+                        if (f[2] <= 0.10111644f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            } else {
+                if (f[19] <= 11.91969919f) {
+                    return 0;
+                } else {
+                    return 1;
+                }
+            }
+        }
+    }
+}
+
+static int tree_4(const float *f) {
+    if (f[20] <= 15.03815985f) {
+        if (f[9] <= 0.05192050f) {
+            if (f[3] <= 0.05740287f) {
+                if (f[5] <= 0.03018222f) {
+                    if (f[4] <= 0.03716059f) {
+                        if (f[9] <= 0.04014522f) {
+                            return 0;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        if (f[14] <= 11.37766361f) {
+                            return 2;
+                        } else {
+                            return 0;
+                        }
+                    }
+                } else {
+                    if (f[12] <= 12.13655090f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                return 3;
+            }
+        } else {
+            if (f[15] <= 9.98437595f) {
+                if (f[15] <= 9.96772480f) {
+                    return 2;
+                } else {
+                    if (f[2] <= 0.08075771f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                if (f[5] <= 0.03313353f) {
+                    if (f[20] <= 14.64582253f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[4] <= 0.04804373f) {
+                        if (f[16] <= 10.79618645f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                }
+            }
+        }
+    } else {
+        if (f[3] <= 0.05661615f) {
+            if (f[17] <= 11.61645889f) {
+                if (f[1] <= 0.18644911f) {
+                    return 2;
+                } else {
+                    return 0;
+                }
+            } else {
+                if (f[2] <= 0.09463545f) {
+                    return 1;
+                } else {
+                    if (f[4] <= 0.03847757f) {
+                        if (f[1] <= 0.18768397f) {
+                            return 2;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 1;
+                    }
+                }
+            }
+        } else {
+            if (f[1] <= 0.18393627f) {
+                return 1;
+            } else {
+                if (f[2] <= 0.09910312f) {
+                    return 0;
+                } else {
+                    return 3;
+                }
+            }
+        }
+    }
+}
+
+static int tree_5(const float *f) {
+    if (f[5] <= 0.03032085f) {
+        if (f[2] <= 0.09722763f) {
+            if (f[4] <= 0.03683335f) {
+                return 2;
+            } else {
+                if (f[7] <= 0.03307518f) {
+                    return 1;
+                } else {
+                    return 2;
+                }
+            }
+        } else {
+            if (f[1] <= 0.18756189f) {
+                if (f[5] <= 0.02764001f) {
+                    if (f[13] <= 12.38002586f) {
+                        return 2;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    if (f[10] <= 14.33312988f) {
+                        return 0;
+                    } else {
+                        if (f[6] <= 0.02594900f) {
+                            return 0;
+                        } else {
+                            return 3;
+                        }
+                    }
+                }
+            } else {
+                if (f[4] <= 0.03821497f) {
+                    if (f[3] <= 0.05628997f) {
+                        if (f[8] <= 0.02346474f) {
+                            return 3;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        if (f[13] <= 12.55614090f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    return 3;
+                }
+            }
+        }
+    } else {
+        if (f[12] <= 11.54019165f) {
+            if (f[3] <= 0.05846795f) {
+                if (f[18] <= 11.08218002f) {
+                    return 2;
+                } else {
+                    if (f[5] <= 0.03695608f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            if (f[2] <= 0.09944147f) {
+                if (f[17] <= 11.19841433f) {
+                    if (f[2] <= 0.08696179f) {
+                        return 1;
+                    } else {
+                        return 2;
+                    }
+                } else {
+                    if (f[13] <= 12.13144016f) {
+                        if (f[18] <= 11.41906214f) {
+                            return 1;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        if (f[6] <= 0.02949108f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            } else {
+                return 3;
+            }
+        }
+    }
+}
+
+static int tree_6(const float *f) {
+    if (f[11] <= 13.37706804f) {
+        if (f[1] <= 0.17006872f) {
+            if (f[6] <= 0.05637918f) {
+                if (f[17] <= 11.05881023f) {
+                    if (f[19] <= 11.14138269f) {
+                        if (f[9] <= 0.06454832f) {
+                            return 3;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        if (f[7] <= 0.05997555f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    if (f[5] <= 0.03100225f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            if (f[18] <= 11.59841919f) {
+                if (f[4] <= 0.03905990f) {
+                    if (f[14] <= 11.41521692f) {
+                        return 2;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 3;
+                }
+            } else {
+                if (f[0] <= 0.46168898f) {
+                    if (f[9] <= 0.04117703f) {
+                        return 3;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[8] <= 0.03451823f) {
+                        return 0;
+                    } else {
+                        return 2;
+                    }
+                }
+            }
+        }
+    } else {
+        if (f[19] <= 11.76886940f) {
+            return 3;
+        } else {
+            if (f[17] <= 11.61905384f) {
+                if (f[0] <= 0.47382006f) {
+                    return 0;
+                } else {
+                    return 2;
+                }
+            } else {
+                if (f[4] <= 0.03864976f) {
+                    if (f[9] <= 0.04011320f) {
+                        if (f[2] <= 0.09549842f) {
+                            return 1;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[13] <= 12.36559534f) {
+                        return 3;
+                    } else {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+}
+
+static int tree_7(const float *f) {
+    if (f[20] <= 15.03815985f) {
+        if (f[2] <= 0.09861084f) {
+            if (f[6] <= 0.05637932f) {
+                if (f[16] <= 11.12495041f) {
+                    if (f[15] <= 10.38902426f) {
+                        return 2;
+                    } else {
+                        if (f[5] <= 0.03692896f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    if (f[0] <= 0.46574597f) {
+                        if (f[6] <= 0.02952126f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 2;
+                    }
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            if (f[0] <= 0.45600307f) {
+                return 3;
+            } else {
+                return 0;
+            }
+        }
+    } else {
+        if (f[4] <= 0.03827428f) {
+            if (f[3] <= 0.05345416f) {
+                return 2;
+            } else {
+                if (f[3] <= 0.05420148f) {
+                    if (f[0] <= 0.47993080f) {
+                        if (f[19] <= 11.87546253f) {
+                            return 1;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    if (f[19] <= 11.71237373f) {
+                        return 3;
+                    } else {
+                        if (f[1] <= 0.18487936f) {
+                            return 1;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (f[3] <= 0.05713485f) {
+                if (f[1] <= 0.18800001f) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 3;
+            }
+        }
+    }
+}
+
+static int tree_8(const float *f) {
+    if (f[20] <= 14.99066639f) {
+        if (f[14] <= 9.98949814f) {
+            return 2;
+        } else {
+            if (f[2] <= 0.09950784f) {
+                if (f[6] <= 0.03046452f) {
+                    if (f[1] <= 0.18359188f) {
+                        if (f[4] <= 0.03766308f) {
+                            return 2;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        if (f[6] <= 0.02891783f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    if (f[17] <= 11.19212294f) {
+                        if (f[1] <= 0.12544610f) {
+                            return 1;
+                        } else {
+                            return 2;
+                        }
+                    } else {
+                        if (f[15] <= 11.04697704f) {
+                            return 1;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+            } else {
+                return 3;
+            }
+        }
+    } else {
+        if (f[3] <= 0.05725694f) {
+            if (f[6] <= 0.02922971f) {
+                if (f[1] <= 0.18622127f) {
+                    if (f[16] <= 11.51621866f) {
+                        return 2;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (f[3] <= 0.05341839f) {
+                        return 2;
+                    } else {
+                        if (f[19] <= 11.71038103f) {
+                            return 3;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 3;
+        }
+    }
+}
+
+static int tree_9(const float *f) {
+    if (f[5] <= 0.03014267f) {
+        if (f[16] <= 11.21645784f) {
+            if (f[0] <= 0.44974265f) {
+                return 0;
+            } else {
+                return 2;
+            }
+        } else {
+            if (f[17] <= 11.61905384f) {
+                if (f[9] <= 0.03346413f) {
+                    return 3;
+                } else {
+                    if (f[5] <= 0.02754411f) {
+                        return 2;
+                    } else {
+                        if (f[4] <= 0.03595847f) {
+                            return 0;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            } else {
+                if (f[0] <= 0.47862074f) {
+                    if (f[15] <= 11.90699530f) {
+                        if (f[12] <= 12.73579741f) {
+                            return 0;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 0;
+                }
+            }
+        }
+    } else {
+        if (f[2] <= 0.09955146f) {
+            if (f[15] <= 9.97023487f) {
+                return 2;
+            } else {
+                if (f[4] <= 0.04768624f) {
+                    if (f[16] <= 10.97089291f) {
+                        if (f[6] <= 0.05044374f) {
+                            return 2;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        if (f[5] <= 0.03056114f) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    }
+                } else {
+                    return 1;
+                }
+            }
+        } else {
+            return 3;
+        }
+    }
+}
+
+static int model_classify(const float *gas_values, float *confidence) {
+    // Build features: normalized(10) + log(10) + log(sum)(1)
+    float f[21];
+    float sum = 0.0f;
+    for (int i = 0; i < MODEL_N_GAS; i++) sum += gas_values[i];
+    if (sum < 1.0f) sum = 1.0f;
+    // Normalized pattern [0-9]
+    for (int i = 0; i < MODEL_N_GAS; i++) f[i] = gas_values[i] / sum;
+    // Log values [10-19]
+    for (int i = 0; i < MODEL_N_GAS; i++) f[MODEL_N_GAS + i] = logf(gas_values[i] + 1.0f);
+    // Log sum [20]
+    f[MODEL_N_GAS * 2] = logf(sum + 1.0f);
+
+    int votes[MODEL_N_CLASSES] = {0};
+    votes[tree_0(f)]++;
+    votes[tree_1(f)]++;
+    votes[tree_2(f)]++;
+    votes[tree_3(f)]++;
+    votes[tree_4(f)]++;
+    votes[tree_5(f)]++;
+    votes[tree_6(f)]++;
+    votes[tree_7(f)]++;
+    votes[tree_8(f)]++;
+    votes[tree_9(f)]++;
+
+    int best = 0;
+    for (int c = 1; c < MODEL_N_CLASSES; c++)
+        if (votes[c] > votes[best]) best = c;
+    *confidence = (float)votes[best] / MODEL_N_TREES;
+    return best;
+}
